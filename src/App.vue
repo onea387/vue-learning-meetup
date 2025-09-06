@@ -1,9 +1,16 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import { ref } from "vue";
+// import HelloWorld from "./components/HelloWorld.vue";
+
+// const title = "Vite + Vue!!";
+
+const count = ref(0);
+
+const items = ["りんご", "バナナ", "みかん"];
 </script>
 
 <template>
-  <div>
+  <!-- <div>
     <a href="https://vite.dev" target="_blank">
       <img src="/vite.svg" class="logo" alt="Vite logo" />
     </a>
@@ -11,7 +18,22 @@ import HelloWorld from './components/HelloWorld.vue'
       <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
     </a>
   </div>
-  <HelloWorld msg="Vite + Vue" />
+  <HelloWorld :msg="title" /> -->
+  <div>
+    <h2>カウンター: {{ count }}</h2>
+    <p v-if="count >= 0">0以上です</p>
+    <p v-else>マイナスです</p>
+
+    <button @click="() => count++">+1</button>
+    <button @click="() => count--">-1</button>
+    <button @click="() => (count = 0)">リセット</button>
+
+    <ul>
+      <li v-for="(item, index) in items" :key="index">
+        {{ item }}
+      </li>
+    </ul>
+  </div>
 </template>
 
 <style scoped>
